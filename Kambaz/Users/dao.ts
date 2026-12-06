@@ -5,7 +5,7 @@ export default function UsersDao() {
   const findUserById = (userId) => model.findById(userId);
   const findUserByUsername = (username) => model.findOne({ username });
   const findUserByCredentials = (username, password) =>
-    model.findOne({ username, password }).select("+password");
+    model.findOne({ username, password });
   const findUsersByRole = (role) => model.find({ role });
   const findUsersByPartialName = (partialName) => {
     const regex = new RegExp(partialName, "i");
