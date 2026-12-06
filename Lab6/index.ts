@@ -21,6 +21,11 @@ export default function Lab6(app: Express) {
     res.json(todos);
   });
 
+  app.get("/lab6/todos/:id", async (req, res) => {
+    const todo = await TodoModel.findById(req.params.id);
+    res.json(todo);
+  });
+
   app.post("/lab6/todos", async (req, res) => {
     const todo = await TodoModel.create(req.body);
     res.json(todo);
