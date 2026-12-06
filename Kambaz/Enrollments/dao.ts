@@ -13,5 +13,9 @@ export default function EnrollmentsDao() {
   function unenrollAllUsersFromCourse(courseId) {
     return model.deleteMany({ course: courseId });
   }
-  return { findCoursesForUser, enrollUserInCourse, unenrollUserFromCourse, unenrollAllUsersFromCourse };
+  async function findUsersForCourse(courseId: string) {
+    const enrollments = await model.find({ course: courseId }).populate("user");
+    return enrollments.map((e) => e.user);
+  }
+  return { findCoursesForUser, enrollUserInCourse, unenrollUserFromCourse, unenrollAllUsersFromCourse, findUsersForCourse };
 }
