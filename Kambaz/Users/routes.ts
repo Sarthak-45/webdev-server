@@ -72,12 +72,18 @@ export default function UserRoutes(app) {
     res.sendStatus(200);
   };
 
+  const findUserById = async (req, res) => {
+    const user = await dao.findUserById(req.params.userId);
+    res.json(user);
+  };
+
   app.get("/api/users", findAllUsers);
   app.post("/api/users/signin", signin);
   app.post("/api/users/signup", signup);
   app.post("/api/users/signout", signout);
   app.get("/api/users/profile", profile);
   app.post("/api/users", createUser);
+  app.get("/api/users/:userId", findUserById);
   app.put("/api/users/:userId", updateUser);
   app.delete("/api/users/:userId", deleteUser);
 }

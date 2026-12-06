@@ -27,7 +27,7 @@ export default function Lab6(app: Express) {
   });
 
   app.put("/lab6/todos/:id", async (req, res) => {
-    const todo = await TodoModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const todo = await TodoModel.findByIdAndUpdate(req.params.id, { $set: req.body }, { new: true });
     res.json(todo);
   });
 

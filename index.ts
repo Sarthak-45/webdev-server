@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
 import Lab6 from "./Lab6/index";
+import { seedDatabase } from "./Kambaz/seed";
 import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
@@ -13,6 +14,7 @@ import AssignmentRoutes from "./Kambaz/Assignments/routes";
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
 await mongoose.connect(CONNECTION_STRING);
+await seedDatabase();
 const app = express();
 app.use(cors({
   credentials: true,
